@@ -6,7 +6,7 @@ export const getNativeBalance = async (req: Request, res: Response) => {
         const { chain, wallet } = req.body;
         console.log(`${chain} ${wallet}`)
         if (!chain || !wallet) return res.status(400).json({ error: "Missing chain or wallet" });
-        
+       
         const balance = await blockchainModel.getNativeBalance(chain, wallet);
         
         res.json({ chain, wallet, balance });
